@@ -617,7 +617,7 @@ function renderGrid() {
     e.hidden = false;
     e.innerHTML = st.failed ? `<h2>Your calendar can't load here</h2><p>${esc(st.failed)}</p>`
       : st.loaded ? `<h2>No setup found</h2><p>Your day types and activities are missing. Ask Claude to load your setup again.</p>`
-      : `<h2>Loading your week…</h2><p>Your blocks are saved in your Claude account and show up here in a moment.</p>`;
+      : `<h2>Loading your week…</h2><p>Your blocks are saved in your private cloud and show up here in a moment.</p>`;
     return;
   }
   e.hidden = true;
