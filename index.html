@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFFEFB">
+<meta name="theme-color" content="#FFFEFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181716" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1534,4 +1535,10 @@ scrollTo();
 })();
 </script>
 
+<script>/* bar colour = whatever background the calendar shows right now (also after switching its theme in Setup) */
+(() => { const bars = () => { const c = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#FFFEFB";
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); m.content = c; });
+  document.documentElement.style.background = c; };
+  bars(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", bars);
+  new MutationObserver(bars).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] }); })();</script>
 <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
